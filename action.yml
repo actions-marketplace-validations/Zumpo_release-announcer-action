@@ -7,7 +7,7 @@ branding:
 
 inputs:
   api_key:
-    description: 'Zumpo API key (recommended: ${{ secrets.ZUMPO_API_KEY }}).'
+    description: 'Zumpo API key (pass via GitHub Actions secret ZUMPO_API_KEY).'
     required: true
   platforms:
     description: 'JSON array of Zumpo platform targets, e.g. [{"platform":"linkedin","accountId":"..."},{"platform":"bluesky","accountId":"..."}].'
