@@ -1,0 +1,23 @@
+{
+  "name": "zumpo-release-announcer-action",
+  "version": "1.0.0",
+  "description": "GitHub Marketplace Action to automatically announce GitHub Releases across social platforms via the Zumpo API.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "main": "src/index.mjs",
+  "scripts": {
+    "test": "node --test test/action.test.mjs"
+  },
+  "homepage": "https://zumpo.io",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Zumpo/release-announcer-action.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Zumpo/release-announcer-action/issues"
+  },
+  "license": "MIT"
+}

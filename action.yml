@@ -1,0 +1,56 @@
+name: 'Zumpo Release Announcer'
+description: 'Automatically announce GitHub Releases across X, LinkedIn, Bluesky, Threads, Discord, Slack, and more via the Zumpo API.'
+author: 'Zumpo'
+branding:
+  icon: 'send'
+  color: 'blue'
+
+inputs:
+  api_key:
+    description: 'Zumpo API key (recommended: ${{ secrets.ZUMPO_API_KEY }}).'
+    required: true
+  platforms:
+    description: 'JSON array of Zumpo platform targets, e.g. [{"platform":"linkedin","accountId":"..."},{"platform":"bluesky","accountId":"..."}].'
+    required: true
+  content:
+    description: 'Custom post copy. When omitted, builds a release announcement from the GitHub Release event payload.'
+    required: false
+  base_url:
+    description: 'Zumpo API base URL. Must use HTTPS except localhost for testing.'
+    required: false
+    default: 'https://api.zumpo.io/v1'
+  publish_now:
+    description: 'Publish immediately when true. Mutually exclusive with scheduled_for (set publish_now to false when using scheduled_for).'
+    required: false
+    default: 'true'
+  scheduled_for:
+    description: 'ISO 8601 date-time string to schedule the post. Mutually exclusive with publish_now=true.'
+    required: false
+  media_ids:
+    description: 'Optional JSON array of Zumpo media IDs to attach to the post.'
+    required: false
+  idempotency_key:
+    description: 'Optional Idempotency-Key header (1-255 printable chars). Defaults to deterministic gh-release-<repo>-<tag> so workflow re-runs never double-post.'
+    required: false
+  max_length:
+    description: 'Maximum character length for auto-generated release copy.'
+    required: false
+    default: '280'
+  dry_run:
+    description: 'Validate inputs and print a sanitized preview without calling the Zumpo API.'
+    required: false
+    default: 'false'
+
+outputs:
+  post_id:
+    description: 'Created or replayed Zumpo post ID (empty string in dry_run mode).'
+  status:
+    description: 'Post status returned by Zumpo (or dry_run when dry_run is true).'
+  idempotency_key:
+    description: 'Deterministic or explicit Idempotency-Key sent with the request.'
+  content_preview:
+    description: 'Final post text sent to Zumpo (or validated in dry_run mode).'
+
+runs:
+  using: 'node20'
+  main: 'src/index.mjs'
